@@ -15,61 +15,47 @@ class moderatorCommands(commands.Cog):
         self.bot = bot
 
     @commands.command()
-    async def ban(self, ctx, user: str = None, *, reason: str = "No reason provided"):
-
-        userExistenceChecker = UserExistenceCheck(self.bot)
-        isMember, userArgBool = await userExistenceChecker.isUserArgValid(ctx, user)
-
-        if isMember is False:
-            if isinstance(userArgBool, discord.User): # If the user is not a member of the server, they do not get banned
-                await ctx.send(f"Ban failed! {userArgBool.mention} `{userArgBool.id}` is not a member of the server!")
-                return
-            else:
-                return
-
-        else:
-            await userArgBool.send(f"You have been banned from {ctx.guild.name} for: {reason}")
-            await ctx.guild.ban(user=userArgBool, reason=reason)
-            await ctx.send(f"{userArgBool.mention} `{userArgBool.id}` was banned by {ctx.author.name} for: {reason}!")
-            return
-
-    @commands.command()
-    async def unban(self, ctx, user: str = None):
-
-        userExistenceChecker = UserExistenceCheck(self.bot)
-        isMember, userArgBool = await userExistenceChecker.isUserArgValid(ctx, user)
-
-        if isMember is False:
-            if not isinstance(userArgBool, discord.User):
-                return
+    async def ban(self, ctx, user: discord.User = None, *, reason: str = "No reason provided"):
 
         try:
-            await ctx.guild.unban(userArgBool)
-            await ctx.send(f"{userArgBool.mention} `{userArgBool.id}` was unbanned by {ctx.author.name}!")
+            fetchMember = await ctx.guild.fetch_member(user.id)
+        except discord.NotFound:
+            await ctx.send(f"{user.mention} `{user.id}` is not a member!")
             return
 
-        except discord.HTTPException:
-            await ctx.send(f"Unban failed! {userArgBool.mention} `{userArgBool.id}` is not banned from the server!")
-            return
+        await fetchMember.send(f"You have been banned from {ctx.guild.name} for: {reason}\n"
+                               f"To rejoin, use discord.gg/INVITE_CODE_HERE")
+        await ctx.guild.ban(user=fetchMember, reason=reason)
+        await ctx.send(f"{fetchMember.mention} `{fetchMember.id}` was banned by {ctx.author.name} for: {reason}!")
+        return
 
     @commands.command()
-    async def kick(self, ctx, user: str = None, *, reason: str = "No reason provided"):
+    async def unban(self, ctx, user: discord.User = None):
 
-        userExistenceChecker = UserExistenceCheck(self.bot)
-        isMember, userArgBool = await userExistenceChecker.isUserArgValid(ctx, user)
-
-        if isMember is False:
-            if isinstance(userArgBool, discord.User):
-                await ctx.send(f"Kick failed! {userArgBool.mention} `{userArgBool.id}` is not on the server!")
-                return
-            else:
-                return
-
-        else:
-            await userArgBool.send(f"You have been kicked from {ctx.guild.name} for: {reason}")
-            await ctx.guild.kick(user=userArgBool, reason=reason)
-            await ctx.send(f"{userArgBool.mention} `{userArgBool.id}` was kicked by {ctx.author.name}!")
+        try:
+            fetchUserBanEntry = await ctx.guild.fetch_ban(user=user)
+        except discord.NotFound:
+            await ctx.send(f"{user.mention} `{user.id}` is not banned from this server!")
             return
+
+        await ctx.guild.unban(user=user)
+        await ctx.send(f"{user.mention} `{user.id}` was unbanned by {ctx.author.name}!")
+        return
+
+    @commands.command()
+    async def kick(self, ctx, user: discord.User = None, *, reason: str = "No reason provided"):
+
+        try:
+            fetchMember = await ctx.guild.fetch_member(user.id)
+        except discord.NotFound:
+            await ctx.send(f"{user.mention} `{user.id}` is not a member of this server!")
+            return
+
+        await fetchMember.send(f"You have been kicked from {ctx.guild.name} for: {reason}\n"
+                               f"To rejoin, use discord.gg/INVITE_CODE_HERE")
+        await ctx.guild.kick(user=fetchMember, reason=reason)
+        await ctx.send(f"{fetchMember.mention} `{fetchMember.id}` was kicked by {ctx.author.name} for: {reason}!")
+        return
 
     @commands.command() # Forceban bans a user from a server, even if they are not a member
     async def forceban(self, ctx, user: discord.User = None, *, reason: str = "No reason provided"):
