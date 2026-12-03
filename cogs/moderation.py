@@ -72,19 +72,36 @@ class moderatorCommands(commands.Cog):
             return
 
     @commands.command() # Forceban bans a user from a server, even if they are not a member
-    async def forceban(self, ctx, user: str = None, reason: str = "No reason provided"):
+    async def forceban(self, ctx, user: discord.User = None, reason: str = "No reason provided"):
 
-        userExistenceChecker = UserExistenceCheck(self.bot)
-        isMember, userArgBool = await userExistenceChecker.isUserArgValid(ctx, user)
+        try: # Check to see if a BanEntry exists
+            fetchBanEntry = await ctx.guild.fetch_ban(user=user)
 
-        if isMember is False:
-            if isinstance(userArgBool, discord.User):
-                await ctx.guild.ban(user=userArgBool, reason=reason)
-                await ctx.send(f"{userArgBool.mention} `{userArgBool.id}` was force-banned by {ctx.author.name} for: {reason}!")
-                return
-            else:
-                return
+        except discord.NotFound: # If no BanEntry exists, the user gets force-banned
+            await ctx.guild.ban(user=user, reason=reason)
+            await ctx.send(f"{user.mention} `{user.id}` was force-banned by {ctx.author.name} for: {reason}!")
+            return
 
+        # If a BanEntry exists, the exception is ignored and this is executed
+        await ctx.send(f"{user.mention} `{user.id}` is already banned for: '{fetchBanEntry.reason}'!")
+        return
+
+    # Local error handler for forceban command
+    """@forceban.error
+    async def forceban_error(self, ctx, error):
+
+        if isinstance(error, discord.ext.commands.BadArgument):  # If the user argument is not a valid Discord ID
+            await ctx.send("Invalid user ID!")
+
+        else:  # If the user argument is None
+            await ctx.send("Missing user ID!")"""
+
+    # Local cog error handler for all moderation commands
+    async def cog_command_error(self, ctx, error):
+        if isinstance(error, discord.ext.commands.BadArgument):
+            await ctx.send(f"Invalid user ID!")
+        else:
+            await ctx.send(f"Missing user ID!")
 
 async def setup(bot):
     await bot.add_cog(moderatorCommands(bot))
