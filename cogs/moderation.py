@@ -72,7 +72,7 @@ class moderatorCommands(commands.Cog):
             return
 
     @commands.command() # Forceban bans a user from a server, even if they are not a member
-    async def forceban(self, ctx, user: discord.User = None, reason: str = "No reason provided"):
+    async def forceban(self, ctx, user: discord.User = None, *, reason: str = "No reason provided"):
 
         try: # Check to see if a BanEntry exists
             fetchBanEntry = await ctx.guild.fetch_ban(user=user)
