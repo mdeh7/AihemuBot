@@ -1,6 +1,5 @@
 import discord
 from discord.ext import commands
-from cogs.userExistenceCheck import UserExistenceCheck
 
 
 intents = discord.Intents.default() # All intents except presences, members & message_content are enabled
