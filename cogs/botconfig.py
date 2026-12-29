@@ -9,6 +9,7 @@
 # enableprefixmessage
 # disableprefixmessage
 # botprefix
+# reload
 # ************************************************************************
 
 from discord.ext import commands
@@ -73,6 +74,27 @@ class BotConfig(commands.Cog):
             prefix = bot_prefix.readline()
 
         await ctx.send(f"The bot prefix is `{prefix}`")
+
+    """
+    # This command is for hot reloading changes
+    # When you modify a cog, you can run this command to apply the changes without restarting the bot
+    # The print messages are printed to console only
+    """
+    # IMPORTANT: When reloading cogs, make sure to use the name of the class as the command parameter.
+    # It will fail if you enter the name of the cog file, excluding the '.py' extension
+    @commands.command()
+    async def reload(self, ctx, extension: str = None):
+        if extension is None:
+            print(f"Extension name not specified!")
+            return
+        try:
+            requestedCog = self.bot.get_cog(extension)
+            await self.bot.reload_extension(f'{requestedCog.__module__}')
+            print(f"Extension {extension} has been reloaded!")
+            return
+        except Exception as e:
+            print(f"Failed to reload extension {extension}: {e}")
+            return
 
 async def setup(bot):
     await bot.add_cog(BotConfig(bot))
