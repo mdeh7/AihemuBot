@@ -15,7 +15,7 @@ class aboutUser(commands.Cog):
         fetchedUser = await self.bot.fetch_user(user.id)
         numberOfUserFlags = len(fetchedUser.public_flags.all())
 
-        with open("cogs/DiscordPublicUserFlags.json", "r") as flags_obj:
+        with open("cogs/registry/DiscordPublicUserFlags.json", "r") as flags_obj:
             userFlagsJson = json.load(flags_obj)
 
         # print(userFlagsJson)
