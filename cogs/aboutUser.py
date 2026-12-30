@@ -61,6 +61,24 @@ class aboutUser(commands.Cog):
 
 
     # Local cog error handler
+    @commands.command()
+    async def joindate(self, ctx, user: discord.User = None):
+
+        if user is None:
+            await ctx.send(f'You joined at {ctx.author.joined_at.strftime("%Y-%m-%d %H:%M:%S")}')
+            return
+
+        try:
+            fetchMember = await ctx.guild.fetch_member(user.id)
+        except discord.NotFound:
+            await ctx.send(f"{user.mention} `{user.id}` is not a member!")
+            return
+        await ctx.send(f'{fetchMember.name} joined at {fetchMember.joined_at.strftime("%Y-%m-%d %H:%M:%S")}')
+        return
+
+
+
+    # Local cog error handler
     async def cog_command_error(self, ctx, error):
         if isinstance(error, discord.ext.commands.BadArgument):
             await ctx.send(f"Invalid user ID!")
