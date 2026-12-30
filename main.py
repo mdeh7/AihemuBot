@@ -11,7 +11,7 @@ intents.messages = True
 intents.members = True
 
 
-with open("bot_prefix.txt", "r") as bot_prefix_obj:
+with open("cogs/registry/bot_prefix.txt", "r") as bot_prefix_obj:
     aihemuBotPrefix = bot_prefix_obj.readline()
 
 # bot = commands.Bot(command_prefix=aihemuBotPrefix, intents=intents, case_insensitive=True)
@@ -24,7 +24,7 @@ class Aihemu(commands.Bot):
 
     async def on_ready(self):
         print(f'Login as {self.user} successful!')
-        await self.load_extension("cogs.userExistenceCheck")
+        await self.load_extension("cogs.aboutUser")
         await self.load_extension("cogs.moderation")
         await self.load_extension("cogs.botconfig")
 
