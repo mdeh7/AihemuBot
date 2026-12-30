@@ -1,0 +1,75 @@
+{
+  "1": {
+    "name": "Discord Staff",
+    "icon": "COMING SOON"
+  },
+
+  "2": {
+    "name": "Discord Partner",
+    "icon": "COMING SOON"
+  },
+
+  "4": {
+    "name": "HypeSquad Events",
+    "icon": "<:hypesquad_events:1587439016209293344>"
+  },
+
+  "8": {
+    "name" : "Bug Hunter Level 1",
+    "icon": "COMING SOON"
+  },
+
+  "64": {
+    "name": "HypeSquad Bravery",
+    "icon": "<:hypesquad_bravery:1587439204533669889>"
+  },
+
+  "128": {
+    "name": "HypeSquad Brilliance",
+    "icon": "<:hypesquad_brillance:1587438965902934016>"
+  },
+
+  "256": {
+    "name": "HypeSquad Balance",
+    "icon": "<:hypesquad_balance:1587438993367367802>"
+  },
+
+  "512": {
+    "name": "Early Nitro Supporter",
+    "icon": "<:early_supporter:1587441223151517727>"
+  },
+
+  "1024": {
+    "name": "Team Account"
+
+  },
+
+  "16384": {
+    "name": "Bug Hunter Level 2",
+    "icon": "COMING SOON"
+  },
+
+  "65536": {
+    "name": "Verified Bot",
+    "icon": "COMING SOON"
+  },
+
+  "131072": {
+    "name": "Early Verified Bot Developer",
+    "icon": "<:early_bot_developer:1587441277040066602>"
+  },
+
+  "262144": {
+    "name": "Certified Moderator/Moderator Programs Alumni",
+    "icon": "COMING SOON"
+  },
+
+  "524288": {
+    "name": "HTTP Interactions Bot"
+  },
+
+  "4194304": {
+    "name": "Active Developer",
+    "icon": "COMING SOON"
+  }
+}
